@@ -47,3 +47,4 @@ Load only the selected guide and relevant sections. Apply the standard decision 
 - [Inventory, resource reservations, procurement, sales, approvals and master data](erp-operations.md)
 - [Payments, invoices, balances, reconciliation, subscriptions and entitlements](financial-saas.md)
 - [Reporting, audit, documents, notifications, administration and localization](enterprise-capabilities.md)
+- [External APIs, webhooks, background jobs, retries and idempotency](integrations-automation.md)
