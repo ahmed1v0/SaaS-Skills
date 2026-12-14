@@ -46,3 +46,4 @@ Load only the selected guide and relevant sections. Apply the standard decision 
 - [Identity, authentication, authorization, organization hierarchy, tenant isolation and account lifecycle](identity-access.md)
 - [Inventory, resource reservations, procurement, sales, approvals and master data](erp-operations.md)
 - [Payments, invoices, balances, reconciliation, subscriptions and entitlements](financial-saas.md)
+- [Reporting, audit, documents, notifications, administration and localization](enterprise-capabilities.md)
