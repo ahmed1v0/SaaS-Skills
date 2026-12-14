@@ -47,7 +47,7 @@ Order scope by dependencies:
 - P2: justified optional improvements; recommend separately.
 - P3: speculative expansion; defer.
 
-Define observable acceptance conditions for each essential workflow. For implementation, reuse existing architecture; make the smallest coherent change, protect unrelated behavior, and test the original outcome and a relevant counterexample (cross-tenant access, duplicate request, competing writes, invalid transition, or dependency failure as applicable). Respect authorized Git scope. Do not claim tests, production behavior, or completion without evidence.
+For material changes, use [delivery intelligence](references/delivery-intelligence.md) to trace affected contracts, order independently verifiable slices, and track acceptance evidence. Define observable acceptance conditions for each essential workflow. For implementation, reuse existing architecture; make the smallest coherent change, protect unrelated behavior, and test the original outcome and a relevant counterexample (cross-tenant access, duplicate request, competing writes, invalid transition, or dependency failure as applicable). Respect authorized Git scope. Preserve existing requirement IDs and explicitly report regressions; do not mark a phase complete on a build alone. Do not claim tests, production behavior, or completion without evidence.
 
 ## 6. Return the requested deliverable
 
