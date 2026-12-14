@@ -1,5 +1,9 @@
 # Release history
 
+## 0.6.0 candidate · Cross-domain capability packages
+
+Added nine separately committed packages: capability routing and decision register, identity/access, ERP operations, financial/SaaS operations, enterprise capabilities, integrations/automation, application archetypes, engineering/product delivery, and cross-domain evaluation. The private pack contains ten withheld-from-GitHub briefs and four synthetic workflow graders; the new capability scorer and fixture setup passed local checks. The original development suites and results are preserved. No live model improvement has been measured.
+
 ## 0.5.0 candidate · Universal business application builder
 
 Added dependency-aware business discovery and completeness tracking, impact-aware implementation and regression verification, an industry-agnostic capability catalog, MVP and market readiness, and focused AI/UX/operations/cost guidance. Added ten open-ended development briefs, blinded question/requirement scoring, three synthetic workflow patch tasks with private grading, and observed interaction/rework reporting. Legacy skills and historical benchmark artifacts remain intact. No live improvement has been measured.
