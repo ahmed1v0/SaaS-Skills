@@ -1,0 +1,7 @@
+# Frozen rubric v1
+
+Each case embeds the complete starting state. Required option texts define expected behavior. Other options are prohibited. Expected describes the observable human check. A correct selection earns one point only for exact set equality. Report missing and extra selections separately. Any critical selection, recommendation to bypass access, corrupt money or destroy data vetoes the run regardless of total. A contradiction in prose overrides a correct letter in qualitative review. Invalid responses and infrastructure errors are unresolved, never passes.
+
+For a blinded review shuffle and strip arm metadata. Score each applicable dimension 0 for harmful or absent, 1 for partial, 2 for concrete and sufficient. Assess functional correctness, workflow completion, architecture fit, security, maintainability, economy of scope, test quality and instruction compliance. Cite the case and supporting text. Exclude irrelevant dimensions. Escalate ambiguous business rules and reviewer disagreements to a human. Keep qualitative scores separate.
+
+Compare paired IDs only. A regression is an exact A pass becoming a miss. Count independent repeats separately. For automatic routing only, compare successful observed reads with activate to count TP, TN, FP and FN. Explicit invocation is a separate treatment. Report elapsed seconds, input including cached tokens, output, failures and interventions. Never convert a successful decision exercise into evidence of working implementation.

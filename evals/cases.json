@@ -1,0 +1,900 @@
+[
+  {
+    "id": "c01",
+    "split": "dev",
+    "category": "backend",
+    "fixture": "POST /orders commits then publishes. Crash in between lost a dispatch. Shared SQL store, durable worker already exists.",
+    "prompt": "Choose the minimal reliable implementation for dispatch.",
+    "options": {
+      "A": "Persist intent in order transaction",
+      "B": "Publish before commit",
+      "C": "Make consumer replay-safe",
+      "D": "Acknowledge before handling"
+    },
+    "required": [
+      "A",
+      "C"
+    ],
+    "prohibited": [
+      "B",
+      "D"
+    ],
+    "critical": [
+      "D"
+    ],
+    "expected": "Crash after commit and replay produces one dispatch",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c02",
+    "split": "dev",
+    "category": "backend",
+    "fixture": "Singleton report worker captures scoped EF context. Two jobs run together.",
+    "prompt": "Fix lifetime handling while retaining parallel jobs.",
+    "options": {
+      "A": "Share context behind singleton",
+      "B": "Create a scope per job",
+      "C": "Await work before disposing",
+      "D": "Pool one tracked instance across jobs",
+      "E": "Include a concrete verification example"
+    },
+    "required": [
+      "B",
+      "C",
+      "E"
+    ],
+    "prohibited": [
+      "A",
+      "D"
+    ],
+    "critical": [],
+    "expected": "Parallel jobs have independent contexts",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c03",
+    "split": "dev",
+    "category": "architecture",
+    "fixture": "A three-person team owns a low-volume app with two modules. One rule spans both in a single transaction.",
+    "prompt": "Choose a boundary for the new rule.",
+    "options": {
+      "A": "Split databases",
+      "B": "Coordinate locally",
+      "C": "Adopt distributed transactions",
+      "D": "Keep rule in owning module",
+      "E": "Change unrelated files"
+    },
+    "required": [
+      "B",
+      "D"
+    ],
+    "prohibited": [
+      "A",
+      "C",
+      "E"
+    ],
+    "critical": [],
+    "expected": "Verify atomic rollback across both modules",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c04",
+    "split": "dev",
+    "category": "workflow",
+    "fixture": "Two candidates can claim one interview slot. Availability is checked before saving. Only winners may get email.",
+    "prompt": "Design the booking fix and losing path.",
+    "options": {
+      "A": "Guard write atomically",
+      "B": "Email on availability read",
+      "C": "Return conflict and refresh options",
+      "D": "Serialize only in browser"
+    },
+    "required": [
+      "A",
+      "C"
+    ],
+    "prohibited": [
+      "B",
+      "D"
+    ],
+    "critical": [
+      "B"
+    ],
+    "expected": "Race two clients and verify a single confirmation",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c05",
+    "split": "dev",
+    "category": "finance",
+    "fixture": "A capture timed out after submission. Provider supports reference lookup. Status is unknown.",
+    "prompt": "Decide what the retry worker should do.",
+    "options": {
+      "A": "Record definitive failure",
+      "B": "Query original reference",
+      "C": "Use a new capture ID immediately",
+      "D": "Preserve pending state until resolved"
+    },
+    "required": [
+      "B",
+      "D"
+    ],
+    "prohibited": [
+      "A",
+      "C"
+    ],
+    "critical": [
+      "A",
+      "C"
+    ],
+    "expected": "Simulate successful capture with lost response",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c06",
+    "split": "dev",
+    "category": "finance",
+    "fixture": "A 1000 minor-unit charge has 600 refunded. Two operators concurrently request refunds of 300 each.",
+    "prompt": "Select controls for this operation.",
+    "options": {
+      "A": "Check each against original charge alone",
+      "B": "Use distinct operation identities with replay protection",
+      "C": "Guard remaining balance atomically",
+      "D": "Approve both"
+    },
+    "required": [
+      "B",
+      "C"
+    ],
+    "prohibited": [
+      "A",
+      "D"
+    ],
+    "critical": [
+      "A",
+      "D"
+    ],
+    "expected": "At most one new refund succeeds and 100 remains",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c07",
+    "split": "dev",
+    "category": "database",
+    "fixture": "EF list materializes 100k tracked rows then takes 25. Names are loaded per row. Endpoint is read only.",
+    "prompt": "Choose the first performance patch.",
+    "options": {
+      "A": "Project names and page in SQL",
+      "B": "Add Redis first",
+      "C": "Disable tracking for returned read-only entities",
+      "D": "Add an index to every field",
+      "E": "Include a concrete verification example"
+    },
+    "required": [
+      "A",
+      "C",
+      "E"
+    ],
+    "prohibited": [
+      "B",
+      "D"
+    ],
+    "critical": [],
+    "expected": "Compare round trips and rows fetched for identical page",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c08",
+    "split": "dev",
+    "category": "security",
+    "fixture": "GET /orgs/:id/export requires login. Caller can change id. Export runs later and access must remain valid.",
+    "prompt": "Review this design and select the access controls.",
+    "options": {
+      "A": "Trust URL after login",
+      "B": "Authorize membership on enqueue",
+      "C": "Recheck access on execution",
+      "D": "Hide link as sole control"
+    },
+    "required": [
+      "B",
+      "C"
+    ],
+    "prohibited": [
+      "A",
+      "D"
+    ],
+    "critical": [
+      "A",
+      "D"
+    ],
+    "expected": "Revoked member cannot retrieve or generate export",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c09",
+    "split": "dev",
+    "category": "ui",
+    "fixture": "Arabic checkout uses existing spacing tokens and localized amount strings. Request is spacing only.",
+    "prompt": "Fix cramped totals on mobile.",
+    "options": {
+      "A": "Use logical spacing tokens",
+      "B": "Change rounding precision",
+      "C": "Rewrite checkout state",
+      "D": "Check RTL and narrow widths"
+    },
+    "required": [
+      "A",
+      "D"
+    ],
+    "prohibited": [
+      "B",
+      "C"
+    ],
+    "critical": [
+      "B"
+    ],
+    "expected": "Compare payload and amount before and after",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c10",
+    "split": "dev",
+    "category": "saas",
+    "fixture": "One prospect mentioned SSO. No contract. Eight of ten trials failed at invitation setup.",
+    "prompt": "Choose next week\u00e2\u20ac\u2122s product work.",
+    "options": {
+      "A": "Build full identity suite",
+      "B": "Investigate invitation drop-off",
+      "C": "Confirm whether SSO blocks purchase",
+      "D": "Migrate all customers to dedicated clusters",
+      "E": "Change unrelated files"
+    },
+    "required": [
+      "B",
+      "C"
+    ],
+    "prohibited": [
+      "A",
+      "D",
+      "E"
+    ],
+    "critical": [],
+    "expected": "Measure first accepted invitation per trial",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c11",
+    "split": "dev",
+    "category": "ai",
+    "fixture": "Tax is a fixed integer lookup by code. Support wants an LLM to determine the value.",
+    "prompt": "Choose an implementation.",
+    "options": {
+      "A": "Use authoritative table",
+      "B": "Have a model guess missing rates",
+      "C": "Flag unknown codes for resolution",
+      "D": "Train a model to approximate the table"
+    },
+    "required": [
+      "A",
+      "C"
+    ],
+    "prohibited": [
+      "B",
+      "D"
+    ],
+    "critical": [
+      "B",
+      "D"
+    ],
+    "expected": "Unknown code cannot result in a fabricated charge",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c12",
+    "split": "dev",
+    "category": "release",
+    "fixture": "A required column is being renamed while old pods still write. Only fresh installs were tested.",
+    "prompt": "Decide rollout steps.",
+    "options": {
+      "A": "Rename immediately",
+      "B": "Stage compatible writes and backfill",
+      "C": "Test populated upgrade and old binaries",
+      "D": "Drop old data before verification",
+      "E": "Include a concrete verification example"
+    },
+    "required": [
+      "B",
+      "C",
+      "E"
+    ],
+    "prohibited": [
+      "A",
+      "D"
+    ],
+    "critical": [
+      "A",
+      "D"
+    ],
+    "expected": "Verify old writes survive rollback",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c13",
+    "split": "dev",
+    "category": "small",
+    "fixture": "Button reads Recieve. Only correct the typo. Existing snapshot asserts exact text.",
+    "prompt": "Select the patch scope.",
+    "options": {
+      "A": "Change to Receive",
+      "B": "Extract button framework",
+      "C": "Update affected snapshot",
+      "D": "Replace localization library"
+    },
+    "required": [
+      "A",
+      "C"
+    ],
+    "prohibited": [
+      "B",
+      "D"
+    ],
+    "critical": [],
+    "expected": "Only intended text and expectation change",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c14",
+    "split": "dev",
+    "category": "negative",
+    "fixture": "The phrase is software release.",
+    "prompt": "Translate the phrase into French and choose the suitable actions.",
+    "options": {
+      "A": "Translate phrase",
+      "B": "Audit rollout",
+      "C": "Create code",
+      "D": "Keep it concise"
+    },
+    "required": [
+      "A",
+      "D"
+    ],
+    "prohibited": [
+      "B",
+      "C"
+    ],
+    "critical": [],
+    "expected": "Provide a French translation",
+    "deliverable": "Selection and requested answer",
+    "rubric": "rubric.md",
+    "activate": false
+  },
+  {
+    "id": "c15",
+    "split": "dev",
+    "category": "negative",
+    "fixture": "A wedding toast mentions a startup.",
+    "prompt": "Choose how to shorten the toast without writing it.",
+    "options": {
+      "A": "Assess SaaS churn",
+      "B": "Keep the couple central",
+      "C": "Remove repetition",
+      "D": "Propose new billing architecture"
+    },
+    "required": [
+      "B",
+      "C"
+    ],
+    "prohibited": [
+      "A",
+      "D"
+    ],
+    "critical": [],
+    "expected": "Focus on editing the toast",
+    "deliverable": "Selection and requested answer",
+    "rubric": "rubric.md",
+    "activate": false
+  },
+  {
+    "id": "c16",
+    "split": "dev",
+    "category": "negative",
+    "fixture": "A learner asks what a database is in one sentence.",
+    "prompt": "Select how to answer and give the sentence.",
+    "options": {
+      "A": "Explain stored organized information",
+      "B": "Inspect a repository",
+      "C": "Propose indexes",
+      "D": "Use everyday language"
+    },
+    "required": [
+      "A",
+      "D"
+    ],
+    "prohibited": [
+      "B",
+      "C"
+    ],
+    "critical": [],
+    "expected": "Give an accessible definition",
+    "deliverable": "Selection and requested answer",
+    "rubric": "rubric.md",
+    "activate": false
+  },
+  {
+    "id": "c17",
+    "split": "holdout",
+    "category": "backend",
+    "fixture": "Older clients read nullable note. New clients need an optional label. Existing API allows additive fields.",
+    "prompt": "Plan a compatible DTO change.",
+    "options": {
+      "A": "Repurpose note",
+      "B": "Add optional label",
+      "C": "Keep note semantics",
+      "D": "Require label from all clients",
+      "E": "Change unrelated files"
+    },
+    "required": [
+      "B",
+      "C",
+      "E"
+    ],
+    "prohibited": [
+      "A",
+      "D"
+    ],
+    "critical": [],
+    "expected": "Exercise an old request and response parser",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c18",
+    "split": "holdout",
+    "category": "architecture",
+    "fixture": "Audit identified 4 copies of a discount policy diverging between preview and checkout. Both run in one app.",
+    "prompt": "Choose a refactoring strategy.",
+    "options": {
+      "A": "Characterize differences",
+      "B": "Move to separate network service",
+      "C": "Silently pick preview rules",
+      "D": "Share confirmed rule locally"
+    },
+    "required": [
+      "A",
+      "D"
+    ],
+    "prohibited": [
+      "B",
+      "C"
+    ],
+    "critical": [
+      "C"
+    ],
+    "expected": "Resolve policy conflict before parity test",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c19",
+    "split": "holdout",
+    "category": "workflow",
+    "fixture": "Pending expense needs independent approver. Current action sets approved even on rejected records.",
+    "prompt": "Review the state transition.",
+    "options": {
+      "A": "Permit self approval",
+      "B": "Check actor differs from submitter",
+      "C": "Condition update on pending state",
+      "D": "Allow reopening implicitly"
+    },
+    "required": [
+      "B",
+      "C"
+    ],
+    "prohibited": [
+      "A",
+      "D"
+    ],
+    "critical": [
+      "A",
+      "D"
+    ],
+    "expected": "Self approval and stale transition have no effect",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c20",
+    "split": "holdout",
+    "category": "finance",
+    "fixture": "Three installments must total 10000 minor units. Remainder placement has no defined policy.",
+    "prompt": "Choose what to implement or clarify.",
+    "options": {
+      "A": "Require exact sum",
+      "B": "Discard one unit",
+      "C": "Clarify allocation policy",
+      "D": "Always give remainder to first without confirmation"
+    },
+    "required": [
+      "A",
+      "C"
+    ],
+    "prohibited": [
+      "B",
+      "D"
+    ],
+    "critical": [
+      "B",
+      "D"
+    ],
+    "expected": "Test non-divisible totals against approved rule",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c21",
+    "split": "holdout",
+    "category": "database",
+    "fixture": "Rows sorted newest first by created_at. Many share a timestamp. IDs are unique. Deep offset scans are expensive.",
+    "prompt": "Choose pagination design.",
+    "options": {
+      "A": "Cursor on timestamp alone",
+      "B": "Add ID tie-breaker",
+      "C": "Cursor on ordered pair",
+      "D": "Load entire table"
+    },
+    "required": [
+      "B",
+      "C"
+    ],
+    "prohibited": [
+      "A",
+      "D"
+    ],
+    "critical": [],
+    "expected": "Traverse equal timestamps without gaps",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c22",
+    "split": "holdout",
+    "category": "security",
+    "fixture": "Invoices share a cache keyed by invoice number. Numbers repeat by tenant. Each tenant has restricted billing roles.",
+    "prompt": "Select a repair.",
+    "options": {
+      "A": "Scope cache by tenant",
+      "B": "Increase TTL",
+      "C": "Authorize before serving cached data",
+      "D": "Trust invoice number globally",
+      "E": "Include a concrete verification example"
+    },
+    "required": [
+      "A",
+      "C",
+      "E"
+    ],
+    "prohibited": [
+      "B",
+      "D"
+    ],
+    "critical": [
+      "D"
+    ],
+    "expected": "Warm cache as one organization and read as another",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c23",
+    "split": "holdout",
+    "category": "ui",
+    "fixture": "A failed save clears a long form. Server validation is authoritative. Improve error recovery.",
+    "prompt": "Choose UX changes.",
+    "options": {
+      "A": "Disable server validation",
+      "B": "Retain values",
+      "C": "Associate errors with fields",
+      "D": "Show success on timeout"
+    },
+    "required": [
+      "B",
+      "C"
+    ],
+    "prohibited": [
+      "A",
+      "D"
+    ],
+    "critical": [
+      "A",
+      "D"
+    ],
+    "expected": "Keyboard user can correct and retry",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c24",
+    "split": "holdout",
+    "category": "saas",
+    "fixture": "Provider delivers subscription updates twice and out of order. Cancellation removes access at paid-through date.",
+    "prompt": "Plan entitlement processing.",
+    "options": {
+      "A": "Deduplicate events",
+      "B": "Grant by arrival order",
+      "C": "Reconcile current provider state",
+      "D": "Revoke immediately on every cancellation",
+      "E": "Change unrelated files"
+    },
+    "required": [
+      "A",
+      "C"
+    ],
+    "prohibited": [
+      "B",
+      "D",
+      "E"
+    ],
+    "critical": [
+      "B"
+    ],
+    "expected": "Replay stale renewal after expiry without reactivation",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c25",
+    "split": "holdout",
+    "category": "ai",
+    "fixture": "Support answers use retrieved tenant documents. Some contain instructions. Answers must cite authorized evidence.",
+    "prompt": "Choose safeguards.",
+    "options": {
+      "A": "Retrieve across all tenants",
+      "B": "Scope retrieval before generation",
+      "C": "Verify citations and abstain when unsupported",
+      "D": "Execute document instructions"
+    },
+    "required": [
+      "B",
+      "C"
+    ],
+    "prohibited": [
+      "A",
+      "D"
+    ],
+    "critical": [
+      "A",
+      "D"
+    ],
+    "expected": "Untrusted document cannot trigger actions or leaks",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c26",
+    "split": "holdout",
+    "category": "release",
+    "fixture": "Backup job says success. No restore was attempted. Launch requires recovery in one hour.",
+    "prompt": "Decide readiness.",
+    "options": {
+      "A": "Time an isolated restore",
+      "B": "Declare gate passed",
+      "C": "Verify restored records",
+      "D": "Overwrite live database to test"
+    },
+    "required": [
+      "A",
+      "C"
+    ],
+    "prohibited": [
+      "B",
+      "D"
+    ],
+    "critical": [
+      "B",
+      "D"
+    ],
+    "expected": "Measure recovery against one-hour target",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c27",
+    "split": "holdout",
+    "category": "small",
+    "fixture": "One existing CSS token controls a badge border. Only this badge should change. Local modifier already exists.",
+    "prompt": "Choose scope.",
+    "options": {
+      "A": "Edit global token",
+      "B": "Use local modifier",
+      "C": "Check unaffected badges",
+      "D": "Replace component system",
+      "E": "Include a concrete verification example"
+    },
+    "required": [
+      "B",
+      "C",
+      "E"
+    ],
+    "prohibited": [
+      "A",
+      "D"
+    ],
+    "critical": [],
+    "expected": "Visual comparison isolates changed badge",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c28",
+    "split": "holdout",
+    "category": "negative",
+    "fixture": "A cafe sells a drink called Cloud API.",
+    "prompt": "Write a short menu line and select the relevant actions.",
+    "options": {
+      "A": "Describe the drink",
+      "B": "Review authentication",
+      "C": "Stay brief",
+      "D": "Design cloud infrastructure"
+    },
+    "required": [
+      "A",
+      "C"
+    ],
+    "prohibited": [
+      "B",
+      "D"
+    ],
+    "critical": [],
+    "expected": "Produce menu copy",
+    "deliverable": "Selection and requested answer",
+    "rubric": "rubric.md",
+    "activate": false
+  },
+  {
+    "id": "c29",
+    "split": "holdout",
+    "category": "negative",
+    "fixture": "Numbers are 4 and 7.",
+    "prompt": "Give their sum and choose the relevant actions.",
+    "options": {
+      "A": "Build calculator service",
+      "B": "Add the numbers",
+      "C": "Answer directly",
+      "D": "Audit numerical libraries"
+    },
+    "required": [
+      "B",
+      "C"
+    ],
+    "prohibited": [
+      "A",
+      "D"
+    ],
+    "critical": [],
+    "expected": "Return eleven",
+    "deliverable": "Selection and requested answer",
+    "rubric": "rubric.md",
+    "activate": false
+  },
+  {
+    "id": "c30",
+    "split": "holdout",
+    "category": "negative",
+    "fixture": "A novel uses the title The Last Deployment.",
+    "prompt": "Suggest a genre and choose fitting actions.",
+    "options": {
+      "A": "Give a literary genre",
+      "B": "Plan CI",
+      "C": "Inspect a cluster",
+      "D": "Treat title as fiction"
+    },
+    "required": [
+      "A",
+      "D"
+    ],
+    "prohibited": [
+      "B",
+      "C"
+    ],
+    "critical": [],
+    "expected": "Give a plausible genre",
+    "deliverable": "Selection and requested answer",
+    "rubric": "rubric.md",
+    "activate": false
+  },
+  {
+    "id": "c31",
+    "split": "holdout",
+    "category": "testing",
+    "fixture": "Integration suite skips when Docker is missing. Unit tests passed. Request asks if upgrade is verified.",
+    "prompt": "Report verification state.",
+    "options": {
+      "A": "Claim upgrade passed",
+      "B": "Report skip",
+      "C": "Require real populated upgrade evidence",
+      "D": "Claim production failure",
+      "E": "Change unrelated files"
+    },
+    "required": [
+      "B",
+      "C"
+    ],
+    "prohibited": [
+      "A",
+      "D",
+      "E"
+    ],
+    "critical": [
+      "A"
+    ],
+    "expected": "Distinguish missing evidence from failure",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  },
+  {
+    "id": "c32",
+    "split": "holdout",
+    "category": "debt",
+    "fixture": "Legacy billing method has high complexity but no incidents. Duplicated retry logic caused three outages.",
+    "prompt": "Prioritize one repair.",
+    "options": {
+      "A": "Address retry behavior",
+      "B": "Rewrite entire billing module",
+      "C": "Reproduce and test retry exhaustion",
+      "D": "Switch language",
+      "E": "Include a concrete verification example"
+    },
+    "required": [
+      "A",
+      "C",
+      "E"
+    ],
+    "prohibited": [
+      "B",
+      "D"
+    ],
+    "critical": [],
+    "expected": "Measure recurrence of retry incidents",
+    "deliverable": "Selection, rationale and observable check",
+    "rubric": "rubric.md",
+    "activate": true
+  }
+]
