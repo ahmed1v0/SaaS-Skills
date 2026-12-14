@@ -2,7 +2,7 @@
 name: saas-builder
 description: Turn incomplete SaaS ideas and feature requests into scoped, usable product workflows. Use for product discovery, MVP planning, feature design, implementation, workflow audits, and deciding what to build, clarify, reuse, or defer in an existing SaaS. Skip standalone definitions, translation, copywriting, and isolated technical edits with no product decision.
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Objective
@@ -31,11 +31,11 @@ If an item mixes known and unknown behavior, split it: implement the known invar
 
 Before asking, state internally what would change under two plausible answers. If nothing material changes, do not ask. Do not ask questions answered by the repository, earlier decisions, or ordinary technical conventions.
 
-Group related blockers; prioritize the decisions that unlock the most work. For each: identify the missing policy, give viable alternatives, recommend one with a reason, and explain what it changes. Avoid leading the user toward a larger feature without evidence. Do not re-ask confirmed decisions. See [question design](references/question-design.md).
+Group related blockers; prioritize parent decisions that unlock the most work. Ask conditional follow-ups only when their prerequisite applies; maintain a decision register for material work. For each: identify the missing policy, give viable alternatives, recommend one with a reason, and explain what it changes. Avoid leading the user toward a larger feature without evidence. Do not re-ask confirmed decisions. See [question design](references/question-design.md).
 
 ## 4. Trace the complete outcome
 
-Walk actor → trigger → permission → precondition → action → persisted state → side effects → visible result. Add denial, invalid state, and relevant failure/recovery paths. For every necessary missing step, classify it using section 2.
+Walk actor → trigger → permission → precondition → action → persisted state → side effects → visible result. Add denial, invalid state, and relevant failure/recovery paths. For every necessary missing step, classify it using section 2. For material workflows or audits, use [business intelligence](references/business-intelligence.md) to derive invariants, edge cases and evidence-backed requirement IDs; do not equate unknown with missing.
 
 Check relevant SaaS risks only: organization ownership and access, invitations/lifecycle, plan entitlements, payment state, admin recovery, AI outputs, or release gates. Do not make all SaaS capabilities mandatory. See [workflow checks](references/workflow-checks.md) and [product scope](references/product-scope.md). Use [examples](references/examples.md) when a decision is difficult.
 
