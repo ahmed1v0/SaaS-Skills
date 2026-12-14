@@ -35,3 +35,9 @@ Use the closest mode. Read only the linked material that changes the decision. C
 - Technical debt assessment — rank measured harm and propose the smallest safe repair using the decision framework.
 - Testing and verification — map acceptance criteria to executed checks using [testing](references/testing-strategy.md).
 - Product launch preparation — combine product success signals with release sequencing, support and stop conditions.
+
+## Close against evidence
+
+For implementation, check the requested outcome, unchanged contracts, local conventions, access and data guarantees, relevant edge cases, regression coverage, applicable build and checks, dependency justification and documentation. Inspect the final diff. Fix in-scope failures before closing. Report actual checks and remaining limitations. Never infer production verification from a local run.
+
+Use the shortest useful status per outcome. **Implemented and verified** requires successful relevant checks. Use **Implemented but not verified** for missing evidence, **Partially implemented** for incomplete behavior, **Not implemented** for absent work, **Blocked** for an identified obstacle and **Not applicable** for irrelevant criteria. Identify failing checks explicitly. Keep simple answers brief.
