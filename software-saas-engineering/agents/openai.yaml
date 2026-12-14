@@ -1,0 +1,4 @@
+interface:
+  display_name: "Software and SaaS Engineering"
+  short_description: "Build and verify practical application workflows"
+  default_prompt: "Use $software-saas-engineering to trace this feature, implement the smallest correct change and verify its outcome."
