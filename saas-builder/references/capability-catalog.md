@@ -48,3 +48,4 @@ Load only the selected guide and relevant sections. Apply the standard decision 
 - [Payments, invoices, balances, reconciliation, subscriptions and entitlements](financial-saas.md)
 - [Reporting, audit, documents, notifications, administration and localization](enterprise-capabilities.md)
 - [External APIs, webhooks, background jobs, retries and idempotency](integrations-automation.md)
+- [Application archetypes and cross-domain routing examples](application-archetypes.md)
