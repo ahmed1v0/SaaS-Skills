@@ -1,6 +1,8 @@
 # SaaS-Skills
 
-**Turn incomplete product ideas into complete SaaS workflows.**
+**Turn incomplete product ideas into complete business application workflows.**
+
+For SaaS, ERP, CRM, fintech, marketplaces, internal tools, and AI-powered applications.
 
 The flagship [SaaS Builder](saas-builder/SKILL.md) candidate guides an agent to discover existing behavior, identify consequential product decisions, scope the smallest usable feature, and verify the outcome. It classifies decisions as IMPLEMENT, ASK, ASSUME, REUSE or DEFER. It does not replace project requirements or authorize changes by itself.
 
@@ -15,6 +17,8 @@ $saas-builder Plan subscription management for this existing SaaS.
 Inspect the repository, identify decisions that require my input,
 and propose a minimal verified workflow. Do not implement yet.
 ```
+
+The v0.5 candidate adds [business intelligence](saas-builder/references/business-intelligence.md), [delivery intelligence](saas-builder/references/delivery-intelligence.md), a [cross-domain capability catalog](saas-builder/references/capability-catalog.md), [product intelligence](saas-builder/references/product-intelligence.md) and [specialized delivery guidance](saas-builder/references/specialized-intelligence.md). Load only what the task requires. See the [universal evaluation protocol](evals/saas-builder/UNIVERSAL-EVALS.md) for open-ended discovery, private workflow grading and user rework.
 
 See [product decision evaluation](evals/saas-builder/README.md) for the 12-case development suite, independent discovery rubric and comparison commands. The new direction is experimental; no accuracy lift or automatic activation has been measured. The previous engineering skill and all historical results remain available below.
 

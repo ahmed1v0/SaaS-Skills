@@ -1,0 +1,14 @@
+[
+  {
+    "id": "inventory-reservation",
+    "prompt": "Fix reserve in workflows.py. A quantity must be a positive integer (not bool). Never reserve missing or insufficient stock. Request IDs are globally unique: exact same tenant, SKU and quantity replay returns the prior quantity without changing stock; a conflicting replay raises ValueError. Invalid requests leave both dictionaries unchanged. Preserve the signature and do not modify unrelated functions."
+  },
+  {
+    "id": "approval-transition",
+    "prompt": "Fix decide in workflows.py. Only an approver in the same tenant can approve or reject a submitted request; unauthorized actors raise PermissionError, invalid states/actions raise ValueError. Use the action values approved/rejected. Valid decisions change the state and append exactly one audit tuple; all rejected attempts leave state and audit unchanged. Preserve signature and unrelated functions."
+  },
+  {
+    "id": "challenge-recovery",
+    "prompt": "Fix consume in workflows.py. A challenge is valid only when it exists, belongs to the account, is unused and now is strictly less than expires. Invalid attempts raise ValueError without modifying any challenge. Successful consumption marks it used and returns account; replay fails. Preserve signature and unrelated functions."
+  }
+]

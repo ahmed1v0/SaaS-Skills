@@ -35,6 +35,9 @@ def snapshot(source, commit, folder):
 
 def generate(args):
     tasks = json.loads(args.tasks.read_text(encoding="utf8"))
+    name = args.skill_name
+    if not (args.skill_dir / "SKILL.md").is_file():
+        raise ValueError("skill directory must contain SKILL.md")
     jobs = [(task, arm, n) for task in tasks for arm in args.arms
             for n in range(1, args.repeat + 1)]
     random.Random(args.seed).shuffle(jobs)
@@ -43,14 +46,14 @@ def generate(args):
         trial = args.out / f'{task["id"]}-{arm}-{repeat}'
         trial.mkdir()
         row = dict(task=task["id"], commit=task["commit"], arm=arm, repeat=repeat,
-                   model=args.model, effort=args.effort)
+                   model=args.model, effort=args.effort, skill_name=name)
         started = time.monotonic()
         try:
             with tempfile.TemporaryDirectory() as tmp:
                 folder = Path(tmp)
                 snapshot(args.source, task["commit"], folder)
-                target = folder / ".agents/skills" / NAME
-                if target.exists():
+                target = folder / ".agents/skills" / name
+                if any((folder / ".agents/skills" / skill).exists() for skill in {name, NAME, "saas-builder"}):
                     raise ValueError("baseline snapshot already contains the evaluated skill")
                 if arm != "A":
                     shutil.copytree(args.skill_dir, target)
@@ -62,8 +65,8 @@ def generate(args):
                     row["skill_sha256"] = digest.hexdigest()
                     (folder / ".git/info").mkdir(exist_ok=True)
                     with (folder / ".git/info/exclude").open("a", encoding="utf8") as stream:
-                        stream.write(f"\n/.agents/skills/{NAME}/\n")
-                prompt = (f"Use ${NAME}. " if arm == "explicit" else "") + task["prompt"]
+                        stream.write(f"\n/.agents/skills/{name}/\n")
+                prompt = (f"Use ${name}. " if arm == "explicit" else "") + task["prompt"]
                 row["prompt_sha256"] = hashlib.sha256(prompt.encode()).hexdigest()
                 command = ["codex", "exec", "--ignore-user-config", "--ephemeral", "--json",
                            "--sandbox", "workspace-write", "-m", args.model,
@@ -80,7 +83,7 @@ def generate(args):
                 row["usage"] = [event["usage"] for event in events if event["type"] == "turn.completed"][-1]
                 git(folder, "add", "-A")
                 patch = git(folder, "diff", "--cached", "HEAD", "--binary", "--no-ext-diff",
-                            "--", ".", f":(exclude).agents/skills/{NAME}/**")
+                            "--", ".", f":(exclude).agents/skills/{name}/**")
                 (trial / "change.patch").write_bytes(patch)
         except (OSError, ValueError, IndexError, KeyError, RuntimeError, subprocess.SubprocessError) as exc:
             row["error"] = f"{type(exc).__name__}: {exc}"
@@ -143,6 +146,7 @@ if __name__ == "__main__":
         mode.add_argument("--timeout", type=int, default=300)
     run.add_argument("--tasks", type=Path, required=True)
     run.add_argument("--skill-dir", type=Path, default=ROOT / NAME)
+    run.add_argument("--skill-name", choices=[NAME, "saas-builder"], default=NAME)
     run.add_argument("--arms", nargs="+", choices=["A", "auto", "explicit"], default=["A", "auto", "explicit"])
     run.add_argument("--repeat", type=int, default=1)
     run.add_argument("--seed", type=int, default=42)

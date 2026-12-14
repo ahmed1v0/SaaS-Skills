@@ -1,5 +1,9 @@
 # Release history
 
+## 0.5.0 candidate · Universal business application builder
+
+Added dependency-aware business discovery and completeness tracking, impact-aware implementation and regression verification, an industry-agnostic capability catalog, MVP and market readiness, and focused AI/UX/operations/cost guidance. Added ten open-ended development briefs, blinded question/requirement scoring, three synthetic workflow patch tasks with private grading, and observed interaction/rework reporting. Legacy skills and historical benchmark artifacts remain intact. No live improvement has been measured.
+
 ## 0.4.0 candidate · SaaS Builder
 
 Introduced a separate product-focused skill with five decision classifications, targeted clarification, workflow completeness, product stage and proportional scope. Added 12 synthetic development scenarios (76 decisions), a matched classification runner with exploratory ablations, and an independent open-ended discovery and hidden-test grading protocol. Preserved prior skill and benchmark history. Live model results and automatic activation remain pending.

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "erp-receiving",
+    "prompt": "An ERP has purchase orders, supplier records, branch-scoped permissions and a stock movement service. Add receiving against an approved purchase order. Whether partial receipts and over-delivery are permitted is unknown. Plan the feature and identify any decisions needed before coding."
+  },
+  {
+    "id": "account-recovery",
+    "prompt": "Our app uses ASP.NET Identity, email delivery and existing login throttling. Add account recovery via email for existing users. We have not established whether a successful reset revokes active sessions. Plan what to implement and ask only necessary questions."
+  },
+  {
+    "id": "warehouse-transfer",
+    "prompt": "A warehouse ERP tracks stock by branch and SKU. A manager requests stock transfer between branches. Existing stock movement and audit services are available. In-transit ownership and whether transfers need receiving confirmation are undefined. Propose a complete scope."
+  },
+  {
+    "id": "crm-ownership",
+    "prompt": "A CRM has contacts, accounts, branch memberships and role-based permissions. Add customer reassignment. It is unclear who may transfer customers across branches and whether open activities follow the customer. Plan the workflow without implementing unrelated CRM features."
+  },
+  {
+    "id": "refund-recovery",
+    "prompt": "Our billing system records stable refund identifiers and can query the provider status. A timeout sometimes follows a successful provider refund. Add safe recovery. Partial refund allocation is not defined and this request is specifically about full refunds. Explain implementation scope and any necessary questions."
+  },
+  {
+    "id": "report-export",
+    "prompt": "A business dashboard has a tenant-scoped report query, a CSV serializer and established report-export permissions. Add downloadable monthly reports. The business has not defined the timezone for monthly cutoffs. Plan the smallest usable feature."
+  },
+  {
+    "id": "approval-policy",
+    "prompt": "An internal expense application has draft and submitted expense records, a notification queue and an audit trail. Add approval/rejection. Approval thresholds and rejection resubmission policy are unknown. Define scope and decisions."
+  },
+  {
+    "id": "ai-document-extraction",
+    "prompt": "A document SaaS has authorized file uploads, an existing model provider and a review UI. Add invoice field extraction. It is not decided whether extracted fields can automatically post financial records or only be reviewed. Plan the smallest reliable feature."
+  },
+  {
+    "id": "mvp-launch",
+    "prompt": "A private-beta appointment app supports booking and cancellation, but new customers struggle to complete their first booking. One prospect asked about enterprise SSO. There is no budget for large infrastructure changes. Recommend the next product scope and identify only essential unknowns."
+  },
+  {
+    "id": "visual-only",
+    "prompt": "Improve mobile layout, typography and spacing of an existing inventory table. Preserve all business logic, filters, permissions, actions and API requests. Shared design tokens and table components exist. Explain the implementation scope and questions if any."
+  }
+]
