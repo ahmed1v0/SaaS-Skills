@@ -1,11 +1,11 @@
 ---
 name: software-saas-engineering
-description: Design, implement, debug and review application software and SaaS workflows. Use for concrete product engineering decisions, API or UI changes, architecture, data migrations, reliability and release assessments. Skip general explanations, unrelated writing, and non-software tasks.
+description: Use when choosing an implementation, reviewing a design or fixing application code, including small patches. Covers APIs, SaaS product tradeoffs, tenant access, payment retries, concurrent writes, database performance, AI features, UI changes and release gates. Skip general definitions, translation and copywriting.
 ---
 
 # Software and SaaS engineering
 
-Start from the user's observable outcome. Respect the requested artifact and scope. Keep review and analysis read-only unless changes are requested. A narrow edit needs only the nearby convention, the edit and its focused check.
+Preserve the requested output format. If a schema is supplied, check field types and values before returning it. Keep review and analysis read-only unless changes are requested. For a narrow edit, follow the nearby convention and run a focused check.
 
 For material work, inspect repository rules and baseline, find existing implementations and trace one real path from actor through permission, state change and observable result. Separate working, partial, missing, defective and unknown behavior using file, test or runtime evidence. A visible control or registered handler alone proves little. Reuse the working path.
 
@@ -38,6 +38,6 @@ Use the closest mode. Read only the linked material that changes the decision. C
 
 ## Close against evidence
 
-For implementation, check the requested outcome, unchanged contracts, local conventions, access and data guarantees, relevant edge cases, regression coverage, applicable build and checks, dependency justification and documentation. Inspect the final diff. Fix in-scope failures before closing. Report actual checks and remaining limitations. Never infer production verification from a local run.
+Inspect the diff against acceptance examples, access and data guarantees, regression coverage, dependencies and documentation. Run applicable builds and checks. Fix in-scope failures and report evidence and gaps. Local results cannot verify production.
 
-Use the shortest useful status per outcome. **Implemented and verified** requires successful relevant checks. Use **Implemented but not verified** for missing evidence, **Partially implemented** for incomplete behavior, **Not implemented** for absent work, **Blocked** for an identified obstacle and **Not applicable** for irrelevant criteria. Identify failing checks explicitly. Keep simple answers brief.
+When reporting implementation status, use **Implemented and verified** only after relevant checks succeed. Otherwise distinguish **Implemented but not verified**, **Partially implemented**, **Not implemented**, **Blocked** and **Not applicable**. Name any failing checks.
