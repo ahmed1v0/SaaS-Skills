@@ -1,0 +1,7 @@
+# Data design and measured tuning
+
+Derive keys, nullability, foreign keys and uniqueness scope from valid and impossible examples. Decide deletion and historical retention explicitly. For competing writes check isolation, lock ordering, affected rows and retry semantics. Test against the target provider with independent connections. A preflight read alone cannot reserve a key.
+
+Capture representative cardinalities, generated SQL, round trips, latency and plan before changing a query. In EF Core project needed columns before materializing, use no tracking for read-only paths where identity resolution is unnecessary, and inspect loops and collection joins for N+1 and row multiplication. Bound page size with deterministic order and unique tie-breaker. For deep navigation consider a cursor matching that order. Compare filtered and ordered access to index prefix, write overhead and disk growth. Measure again. Check pooled connection lifetime under load.
+
+For PostgreSQL upgrades rehearse on representative old data. Detect duplicates and concurrent writers. Expand compatibly, deploy compatible writers, backfill in restartable batches, reconcile counts and values, then enforce constraints. Assess lock duration, blocking, transaction restrictions and failure cleanup for the exact DDL. Delay removal until old readers retire and recovery has been exercised. Separate code rollback from restoring lost data.
