@@ -1,0 +1,4 @@
+interface:
+  display_name: "SaaS Builder"
+  short_description: "Discover requirements and build complete SaaS workflows"
+  default_prompt: "Use $saas-builder to discover existing capabilities, identify consequential product decisions, and define the smallest complete implementation scope."
