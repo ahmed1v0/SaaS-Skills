@@ -23,7 +23,7 @@ def summarize(path):
     vetoes = []
     for r in rows:
         case = cases[r["id"]]
-        question = runner["prompt"](case, r["arm"])
+        question = runner["prompt"](case, r["arm"], r.get("probe", False))
         if hashlib.sha256(question.encode()).hexdigest() != r["prompt_sha256"]:
             raise ValueError(f"prompt changed for {r['id']}")
         if "error" in r:
@@ -48,8 +48,17 @@ def summarize(path):
               "tokens in/out", *(sum(r["usage"][k] for r in timed)
                                   for k in ["input_tokens", "output_tokens"]),
               "mean seconds", round(mean(r["seconds"] for r in timed), 2) if timed else "-")
+        print("attempt accuracy", round(sum(r["exact"] for r in valid) / len(group), 4),
+              "metered", len(timed), "/", len(group),
+              "mean attempt seconds", round(mean(r["seconds"] for r in group if "seconds" in r), 2)
+              if any("seconds" in r for r in group) else "-")
+        probes = [r for r in group if r.get("probe")]
+        if probes:
+            print("instrumented activation evidence", Counter(
+                ("expected_positive" if cases[r["id"]]["activate"] and arm == "auto" else "control",
+                 r.get("activation_signal", "unresolved")) for r in probes))
         if arm == "auto":
-            print("read proxy", Counter(("T" if cases[r["id"]]["activate"] == r["observed_read"]
+            print("read proxy (not activation accuracy)", Counter(("T" if cases[r["id"]]["activate"] == r["observed_read"]
                                          else "F") + ("P" if r["observed_read"] else "N")
                                         for r in timed if "activate" in cases[r["id"]]))
         if arm == "A":
