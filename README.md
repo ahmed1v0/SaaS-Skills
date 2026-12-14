@@ -1,0 +1,52 @@
+# Software and SaaS Engineering
+
+A Codex skill for tracing a customer outcome through application code, making a proportional change and verifying the result. It also supports read-only decisions and reviews. It has no runtime dependencies or external services.
+
+## Install
+
+Clone this repository. From its root, copy only the skill directory into a fresh personal skills location using PowerShell.
+
+```powershell
+$skills = Join-Path $HOME '.agents/skills'
+New-Item -ItemType Directory -Force -Path $skills | Out-Null
+$target = Join-Path $skills 'software-saas-engineering'
+if (Test-Path $target) { throw 'Review the existing installation before replacing it.' }
+Copy-Item -LiteralPath ./software-saas-engineering -Destination $target -Recurse
+```
+
+For a project installation use the target repository's `.agents/skills` as the parent instead. Start a fresh Codex session and check the skills list. To roll back, move the installed directory outside the discovery path and restore your previous copy. See [Codex skill discovery](https://developers.openai.com/codex/skills/) and [Agent Skills format](https://agentskills.io/specification).
+
+## Use
+
+Prefer explicit invocation for reliable inclusion. Automatic selection is enabled and depends on the host and prompt.
+
+- `$software-saas-engineering Review our reservation flow for two users claiming the last slot. Report evidence and missing tests only.`
+- `$software-saas-engineering Fix this form's RTL spacing. Preserve validation and request payloads.`
+- `$software-saas-engineering Decide whether to build usage billing now. Compare a manual pilot against implementation costs.`
+
+The [entrypoint](software-saas-engineering/SKILL.md) routes 16 modes to focused references. Shared principles and architecture decisions live in the entrypoint and decision framework. The [profile](software-saas-engineering/references/engineering-profile.md) distinguishes declared preferences from project evidence. No project-specific production access, automatic learning, or Git permission is implied.
+
+## Validate and reproduce
+
+The evaluation suite sits outside the installable skill. Python 3.10+ suffices for offline checks. Run from the repository root.
+
+```text
+python evals/run-evals.py
+python evals/test_evals.py
+python evals/policy.py
+python evals/report.py
+```
+
+The report intentionally exits nonzero on unresolved outputs, policy errors or vetoes. Ordinary decision misses appear in the report. The published dataset includes unresolved trials. See [measured results](evals/RESULTS.md) before interpreting any score. For format validation with skills-ref 0.1.1 use `agentskills validate software-saas-engineering`. Codex skill-creator also provides `quick_validate.py` with PyYAML.
+
+Live trials require an authenticated Codex CLI, the pinned model and account quota. Each trial starts a new process. Ensure this skill is absent from global discovery during benchmarking. Run in a clean account or environment to control other skills. The runner ignores user configuration but uses normal authentication and may still see global instructions. It creates temporary read-only agent workspaces and refuses to overwrite output. Inspect results before sharing them.
+
+```text
+python evals/run-evals.py --arms A B auto --split dev --out .local/dev.jsonl
+python evals/run-evals.py --arms A C auto --split holdout --out .local/holdout.jsonl
+python evals/run-evals.py --arms A C auto --ids c04 c08 c14 --repeat 2 --out .local/repeat.jsonl
+python evals/policy.py .local/policy.jsonl A C auto
+python evals/report.py .local/holdout.jsonl
+```
+
+B and C are labels for explicit invocation of the current checkout. Use commit `bf31996` for the original B and its automatic counterpart, then this release for C. The automatic arm uses the same task as A with the skill locally available. Negative cases skip explicit invocation. See the [rubric](evals/rubric.md), [change process](CONTRIBUTING.md) and [release history](CHANGELOG.md).
