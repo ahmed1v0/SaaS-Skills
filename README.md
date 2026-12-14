@@ -50,3 +50,7 @@ python evals/report.py .local/holdout.jsonl
 ```
 
 B and C are labels for explicit invocation of the current checkout. Use commit `bf31996` for the original B and its automatic counterpart, then this release for C. The automatic arm uses the same task as A with the skill locally available. Negative cases skip explicit invocation. See the [rubric](evals/rubric.md), [change process](CONTRIBUTING.md) and [release history](CHANGELOG.md).
+
+## Candidate protocol 2
+
+See [evaluation protocol 2](evals/PROTOCOL-2.md) for structured-output replays, instrumented activation probes, and repository patch benchmarking with separate hidden grading. No new model performance is claimed.
