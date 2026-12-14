@@ -10,6 +10,14 @@ Define an input/output contract, evidence requirement and safe behavior for inva
 
 Before claiming quality, evaluate against representative cases including ambiguous input, insufficient evidence, invalid schema and failure paths. Record model/prompt version, task pass rate, latency and token/cost measurements when available. Separate quality improvements from format compliance. Use provider abstraction only when switching or testing requirements justify it.
 
+### Evidence-bound decisions and versioned results
+
+If AI extracts, classifies, scores or recommends consequential outcomes, separate observations from interpretations and authoritative decisions. Bind each operation to the authorized source and its immutable version, relevant configuration, model/prompt/policy version and normalized inputs. Reuse prior output only when those inputs are equivalent and access remains valid; reprocessing creates a traceable new result, not an unexplained rewrite of history. Distinguish absent, unreadable, conflicting and insufficient evidence. Never substitute another record's evidence when the requested source is missing.
+
+Keep deterministic rules, numeric weights, thresholds, financial calculations and final state transitions in the responsible application policy. Model output must not grant itself authority. Validate supplied evidence references and support for claims, not just JSON shape; reject or downgrade unsupported positives without converting uncertainty into an invented negative. Preserve independent human review when required and bind decisions to the exact result revision. A changed source or result must not silently inherit prior approval. Ask about material recalculation/review policy if undefined.
+
+For evaluations, separate deterministic contract tests with fixed provider responses from actual inference-quality experiments. Include an intentionally invalid response control (fabricated reference, contradictory result or unauthorized source) to catch a grader that always passes. Do not count deterministic fallback, rejected output or cached responses as live model success; report them separately. Record real token/latency telemetry only when supplied and distinguish provider time from end-to-end time. Introduce vector search, new providers or model infrastructure only after representative quality and cost evidence demonstrates a need.
+
 ## UI/UX enhancement
 
 Classify requested scope:
@@ -18,7 +26,7 @@ Classify requested scope:
 - Functional: change the explicitly requested behavior; verify contracts.
 - Business: change policy only after consequential decisions are confirmed.
 
-Inspect shared components, tokens, localization/RTL and responsive layout before redesign. Preserve existing workflows, action availability, authorization, validation, payloads, filtering and sorting unless explicitly requested. Verify keyboard access, contrast, focus, loading/empty/error/success states and mobile behavior where affected. Do not add features merely to fill a dashboard. For material changes compare before/after paths and run focused UI/contract regression tests.
+Inspect shared components, tokens, localization/RTL and responsive layout before redesign. Preserve existing workflows, action availability, authorization, validation, payloads, filtering and sorting unless explicitly requested. Verify keyboard access, contrast, focus, loading/empty/error/success states and mobile behavior where affected. Do not add features merely to fill a dashboard. For multi-surface workflows, project the same authoritative status and action eligibility across detail, list, queue and external portal views; recheck authorization and current state at mutation time. Show actionable blockers, honest progress, preserved drafts and recovery paths rather than fabricated percentages or generic errors. For material changes compare before/after paths and run focused UI/contract regression tests.
 
 ## Production readiness
 

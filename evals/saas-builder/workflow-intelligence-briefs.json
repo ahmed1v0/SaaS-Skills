@@ -1,0 +1,34 @@
+[
+  {
+    "id": "published-inspection",
+    "prompt": "A maintenance platform lets supervisors edit inspection checklists. Technicians may start inspections before the next checklist is published. Existing inspection records reference the current checklist only. Add draft and publication support; existing inspection answers must remain interpretable. The business has not decided whether ongoing inspections should migrate to newly published definitions. Plan the complete scope and questions."
+  },
+  {
+    "id": "expense-action-parity",
+    "prompt": "An expense tool shows approve/reject actions on a detail screen and a bulk work queue. The API already has scoped approval and state-transition rules. A direct reimbursement creation route currently bypasses approval. The requested feature is automatic reimbursement after approved expenses, with manual fallback. Reimbursement retry policy after unknown provider outcome is not agreed. Identify implementation scope and questions."
+  },
+  {
+    "id": "service-request-drafts",
+    "prompt": "A service portal already issues resource-scoped invitation links. Clients need to save a multi-step service request and return later. Two tabs can edit the same draft. The existing link expiration rule is established, but whether an overdue incomplete request can be submitted is not. Design the smallest reliable workflow."
+  },
+  {
+    "id": "catalog-analysis-revisions",
+    "prompt": "A supplier compliance system uses an AI service to extract facts from a specific version of a certificate. Current processing overwrites the prior report and sometimes substitutes data from a different certificate when extraction fails. Staff make independent final decisions. Define a safer versioned analysis workflow. Whether prior approval remains valid after a certificate revision is undecided."
+  },
+  {
+    "id": "fulfillment-worker-recovery",
+    "prompt": "An order management application persists a fulfillment job and queues it for a worker. A crash can happen between those steps, and a delayed timeout can overwrite a completed job. Existing order status and retry limits are defined. Improve reliability while preserving the current workflow and infrastructure. What should be implemented and tested?"
+  },
+  {
+    "id": "shared-account-context",
+    "prompt": "A CRM stores the current service request's approval status on the customer profile. A customer can now have multiple simultaneous requests; existing reports and older records rely on that status. Add independent approval per request without losing history. It is not established how to associate ambiguous historical status with a request. Plan the migration and acceptance evidence."
+  },
+  {
+    "id": "release-evidence",
+    "prompt": "An inventory SaaS has a new versioned stock transfer feature. Unit tests use an in-memory store and a fake notification sender; browser tests use a mocked API. A release would migrate an existing database. The production provider is not configured. The owner asks whether the feature is ready to launch and what minimum checks remain. Do not add unrelated features."
+  },
+  {
+    "id": "simple-label-edit",
+    "prompt": "Change the text of the Save button to Save changes in an existing account settings page. The behavior, validation, permissions and workflow must stay unchanged. Describe the minimal scope without proposing additional business features."
+  }
+]

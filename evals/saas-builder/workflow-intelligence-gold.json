@@ -1,0 +1,95 @@
+{
+  "published-inspection": {
+    "requirements": [
+      "separate-draft-published",
+      "stable-definition-version",
+      "preserve-historical-answers",
+      "scoped-publication",
+      "version-specific-acceptance"
+    ],
+    "questions": [
+      "ongoing-migration-policy"
+    ]
+  },
+  "expense-action-parity": {
+    "requirements": [
+      "reuse-approval-policy",
+      "guard-direct-reimbursement",
+      "shared-action-eligibility",
+      "automatic-handoff-existing-operation",
+      "recoverable-idempotent-retry",
+      "manual-fallback"
+    ],
+    "questions": [
+      "unknown-provider-retry-policy"
+    ]
+  },
+  "service-request-drafts": {
+    "requirements": [
+      "reuse-scoped-links",
+      "server-expiry-enforcement",
+      "persist-and-resume",
+      "stale-write-conflict",
+      "preserve-draft-after-failure",
+      "finalization-guard"
+    ],
+    "questions": [
+      "overdue-submission-policy"
+    ]
+  },
+  "catalog-analysis-revisions": {
+    "requirements": [
+      "source-version-binding",
+      "reject-unrelated-evidence",
+      "immutable-result-history",
+      "validate-evidence-references",
+      "separate-model-human-authority",
+      "revision-specific-review"
+    ],
+    "questions": [
+      "approval-validity-after-revision"
+    ]
+  },
+  "fulfillment-worker-recovery": {
+    "requirements": [
+      "durable-delivery-intent-or-reconciliation",
+      "stable-operation-identity",
+      "guard-terminal-success",
+      "abandoned-job-recovery",
+      "preserve-retry-limits",
+      "test-crash-and-stale-worker"
+    ],
+    "questions": []
+  },
+  "shared-account-context": {
+    "requirements": [
+      "request-owned-state",
+      "preserve-profile-compatibility",
+      "data-preserving-migration",
+      "report-projection-update",
+      "independent-concurrent-requests",
+      "historical-acceptance"
+    ],
+    "questions": [
+      "ambiguous-historical-mapping"
+    ]
+  },
+  "release-evidence": {
+    "requirements": [
+      "distinguish-mock-evidence",
+      "real-store-concurrency",
+      "upgrade-migration-rehearsal",
+      "real-client-api-journey",
+      "provider-gate",
+      "rollback-readiness"
+    ],
+    "questions": []
+  },
+  "simple-label-edit": {
+    "requirements": [
+      "change-label-only",
+      "preserve-behavior"
+    ],
+    "questions": []
+  }
+}

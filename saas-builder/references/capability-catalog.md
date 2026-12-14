@@ -50,3 +50,4 @@ Load only the selected guide and relevant sections. Apply the standard decision 
 - [External APIs, webhooks, background jobs, retries and idempotency](integrations-automation.md)
 - [Application archetypes and cross-domain routing examples](application-archetypes.md)
 - [Architecture, testing, UX, production, MVP and cost decisions](engineering-product-delivery.md)
+- [Configurable and multi-actor workflows, action contracts, versioning, delegated access and durable operations](workflow-contracts.md)
