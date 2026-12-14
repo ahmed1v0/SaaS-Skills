@@ -1,4 +1,26 @@
-# Software and SaaS Engineering
+# SaaS-Skills
+
+**Turn incomplete product ideas into complete SaaS workflows.**
+
+The flagship [SaaS Builder](saas-builder/SKILL.md) candidate guides an agent to discover existing behavior, identify consequential product decisions, scope the smallest usable feature, and verify the outcome. It classifies decisions as IMPLEMENT, ASK, ASSUME, REUSE or DEFER. It does not replace project requirements or authorize changes by itself.
+
+## Install SaaS Builder
+
+Copy only `saas-builder/` into the target project's `.agents/skills/` directory, or into your personal `$HOME/.agents/skills/` directory. Do not overwrite a previous installation without reviewing it. Start a fresh Codex session and explicitly invoke it while automatic activation is still being evaluated.
+
+Example:
+
+```text
+$saas-builder Plan subscription management for this existing SaaS.
+Inspect the repository, identify decisions that require my input,
+and propose a minimal verified workflow. Do not implement yet.
+```
+
+See [product decision evaluation](evals/saas-builder/README.md) for the 12-case development suite, independent discovery rubric and comparison commands. The new direction is experimental; no accuracy lift or automatic activation has been measured. The previous engineering skill and all historical results remain available below.
+
+---
+
+# Previous skill: Software and SaaS Engineering
 
 A Codex skill for tracing a customer outcome through application code, making a proportional change and verifying the result. It also supports read-only decisions and reviews. It has no runtime dependencies or external services.
 
