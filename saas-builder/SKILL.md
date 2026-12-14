@@ -1,6 +1,6 @@
 ---
 name: saas-builder
-description: Turn incomplete SaaS ideas and feature requests into scoped, usable product workflows. Use for product discovery, MVP planning, feature design, implementation, workflow audits, and deciding what to build, clarify, reuse, or defer in an existing SaaS. Skip standalone definitions, translation, copywriting, and isolated technical edits with no product decision.
+description: Turn incomplete SaaS, ERP, CRM, fintech and other business application ideas and feature requests into scoped, usable product workflows. Use for product discovery, MVP planning, feature design, implementation, workflow audits, and deciding what to build, clarify, reuse, or defer in an existing or new business application. Skip standalone definitions, translation, copywriting, and isolated technical edits with no product decision.
 metadata:
   version: "0.5.0"
 ---
@@ -37,11 +37,11 @@ Group related blockers; prioritize parent decisions that unlock the most work. A
 
 Walk actor → trigger → permission → precondition → action → persisted state → side effects → visible result. Add denial, invalid state, and relevant failure/recovery paths. For every necessary missing step, classify it using section 2. For material workflows or audits, use [business intelligence](references/business-intelligence.md) to derive invariants, edge cases and evidence-backed requirement IDs; do not equate unknown with missing.
 
-Check relevant SaaS risks only: organization ownership and access, invitations/lifecycle, plan entitlements, payment state, admin recovery, AI outputs, or release gates. Do not make all SaaS capabilities mandatory. See [workflow checks](references/workflow-checks.md) and [product scope](references/product-scope.md). Use [examples](references/examples.md) when a decision is difficult.
+Select relevant capabilities using the [capability catalog](references/capability-catalog.md) for cross-domain discovery. Check only dependencies needed for the requested outcome; do not make all SaaS capabilities mandatory. See [workflow checks](references/workflow-checks.md) and [product scope](references/product-scope.md). Use [examples](references/examples.md) when a decision is difficult.
 
 ## 5. Plan and deliver
 
-Order scope by dependencies:
+For product-roadmap, MVP or launch decisions, use [product intelligence](references/product-intelligence.md) to rank customer outcomes, evidence, cost and readiness. Order scope by dependencies:
 - P0: essential customer outcome and required safeguards.
 - P1: reliability/operational work necessary at the current stage.
 - P2: justified optional improvements; recommend separately.
