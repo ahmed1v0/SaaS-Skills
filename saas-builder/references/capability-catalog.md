@@ -45,3 +45,4 @@ Start with the requested outcome. Follow dependencies only until the invariant c
 Load only the selected guide and relevant sections. Apply the standard decision rules from [capability routing](capability-routing.md).
 - [Identity, authentication, authorization, organization hierarchy, tenant isolation and account lifecycle](identity-access.md)
 - [Inventory, resource reservations, procurement, sales, approvals and master data](erp-operations.md)
+- [Payments, invoices, balances, reconciliation, subscriptions and entitlements](financial-saas.md)
