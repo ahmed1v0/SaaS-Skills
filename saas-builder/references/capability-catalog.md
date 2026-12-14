@@ -49,3 +49,4 @@ Load only the selected guide and relevant sections. Apply the standard decision 
 - [Reporting, audit, documents, notifications, administration and localization](enterprise-capabilities.md)
 - [External APIs, webhooks, background jobs, retries and idempotency](integrations-automation.md)
 - [Application archetypes and cross-domain routing examples](application-archetypes.md)
+- [Architecture, testing, UX, production, MVP and cost decisions](engineering-product-delivery.md)
