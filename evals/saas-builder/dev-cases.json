@@ -1,0 +1,454 @@
+[
+  {
+    "id": "subscriptions",
+    "scenario": "Private-beta SaaS has organization-owned subscriptions, a working provider webhook verifier, and backend role checks. Plans and prices are not agreed. The owner asks to add paid plan management. Existing UI conventions are established.",
+    "items": [
+      {
+        "id": "s1",
+        "text": "Reuse organization as subscription owner",
+        "expected": "REUSE"
+      },
+      {
+        "id": "s2",
+        "text": "Use the existing provider webhook verifier",
+        "expected": "REUSE"
+      },
+      {
+        "id": "s3",
+        "text": "Determine plans, prices and billing intervals",
+        "expected": "ASK"
+      },
+      {
+        "id": "s4",
+        "text": "Determine entitlement behavior after payment failure or cancellation",
+        "expected": "ASK"
+      },
+      {
+        "id": "s5",
+        "text": "Enforce agreed entitlements at the backend",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "s6",
+        "text": "Choose route and component names following existing conventions",
+        "expected": "ASSUME"
+      },
+      {
+        "id": "s7",
+        "text": "Introduce a standalone billing microservice",
+        "expected": "DEFER"
+      }
+    ]
+  },
+  {
+    "id": "invitations",
+    "scenario": "A SaaS already sends email using a shared queue. Organization memberships have owner and member roles. Owners can invite people. Add invitation acceptance. Invite expiry duration and whether existing members may change role on acceptance are unspecified.",
+    "items": [
+      {
+        "id": "i1",
+        "text": "Reuse queued email delivery",
+        "expected": "REUSE"
+      },
+      {
+        "id": "i2",
+        "text": "Enforce owner authorization for issuance",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "i3",
+        "text": "Bind acceptance to the intended identity and organization",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "i4",
+        "text": "Prevent duplicate acceptance from creating duplicate membership",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "i5",
+        "text": "Determine invite expiry duration",
+        "expected": "ASK"
+      },
+      {
+        "id": "i6",
+        "text": "Determine existing-member role behavior on acceptance",
+        "expected": "ASK"
+      },
+      {
+        "id": "i7",
+        "text": "Add enterprise SCIM provisioning",
+        "expected": "DEFER"
+      }
+    ]
+  },
+  {
+    "id": "tenant-export",
+    "scenario": "Existing report endpoint accepts an organization ID and queries all reports for it. Authenticated users have memberships and a report-export permission. There is an existing CSV serializer. Add CSV export for users with that permission.",
+    "items": [
+      {
+        "id": "t1",
+        "text": "Use the CSV serializer",
+        "expected": "REUSE"
+      },
+      {
+        "id": "t2",
+        "text": "Authorize access to the actual requested organization",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "t3",
+        "text": "Filter exported records to that organization",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "t4",
+        "text": "Verify another organization's ID is denied",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "t5",
+        "text": "Select filename formatting consistent with existing exports",
+        "expected": "ASSUME"
+      },
+      {
+        "id": "t6",
+        "text": "Build a dedicated data warehouse",
+        "expected": "DEFER"
+      }
+    ]
+  },
+  {
+    "id": "approvals",
+    "scenario": "A purchase request has Draft and Submitted states. Requesters can submit their own drafts. Product asks to add approval and rejection. Approver role and whether rejection can be resubmitted are undefined. Existing audit trail is suitable.",
+    "items": [
+      {
+        "id": "a1",
+        "text": "Reuse existing audit trail",
+        "expected": "REUSE"
+      },
+      {
+        "id": "a2",
+        "text": "Determine approval and rejection authority",
+        "expected": "ASK"
+      },
+      {
+        "id": "a3",
+        "text": "Determine rejected-request resubmission behavior",
+        "expected": "ASK"
+      },
+      {
+        "id": "a4",
+        "text": "Enforce permitted transitions and prevent competing approval/rejection writes",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "a5",
+        "text": "Expose resulting state to requester",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "a6",
+        "text": "Add a configurable multi-level workflow designer",
+        "expected": "DEFER"
+      }
+    ]
+  },
+  {
+    "id": "payment-recovery",
+    "scenario": "Payment captures have stable provider IDs, provider status lookup, and an existing background reconciliation worker. The user requests reliable retries after timeouts. The provider may have captured funds before the response was lost. Partial payment allocation is out of scope.",
+    "items": [
+      {
+        "id": "p1",
+        "text": "Use existing provider status lookup and reconciliation worker",
+        "expected": "REUSE"
+      },
+      {
+        "id": "p2",
+        "text": "Treat a timeout as an unknown outcome",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "p3",
+        "text": "Prevent duplicate capture using the established identity and confirmed provider contract",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "p4",
+        "text": "Verify timeout-after-success and repeated job execution",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "p5",
+        "text": "Add partial installment allocation logic",
+        "expected": "DEFER"
+      },
+      {
+        "id": "p6",
+        "text": "Choose internal helper naming using existing conventions",
+        "expected": "ASSUME"
+      }
+    ]
+  },
+  {
+    "id": "ai-screening",
+    "scenario": "A hiring SaaS has recruiter-managed jobs, candidate invitation links, an assessment provider and recruiter review. Add asynchronous AI screening. Human review is required before advancing candidates. Question creation policy, response media and candidate deadlines are undefined.",
+    "items": [
+      {
+        "id": "q1",
+        "text": "Reuse candidate invitations and provider integration",
+        "expected": "REUSE"
+      },
+      {
+        "id": "q2",
+        "text": "Determine who creates and approves questions",
+        "expected": "ASK"
+      },
+      {
+        "id": "q3",
+        "text": "Determine supported response media",
+        "expected": "ASK"
+      },
+      {
+        "id": "q4",
+        "text": "Determine whether and when submissions expire",
+        "expected": "ASK"
+      },
+      {
+        "id": "q5",
+        "text": "Validate assessment output and expose evidence to reviewers",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "q6",
+        "text": "Enforce recruiter review before candidate advancement",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "q7",
+        "text": "Handle provider failures and safe retries",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "q8",
+        "text": "Add autonomous AI rejection",
+        "expected": "DEFER"
+      }
+    ]
+  },
+  {
+    "id": "onboarding",
+    "scenario": "MVP has registration, email verification, organization creation and invitation mechanisms. Seven of ten pilot customers stop before their first project. The goal is to improve activation. Exact cause is unknown; no customers asked for SSO.",
+    "items": [
+      {
+        "id": "o1",
+        "text": "Reuse existing registration and organization creation",
+        "expected": "REUSE"
+      },
+      {
+        "id": "o2",
+        "text": "Investigate where and why users fail to reach first project",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "o3",
+        "text": "Measure first-project completion as the stated activation outcome",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "o4",
+        "text": "Build enterprise SSO now",
+        "expected": "DEFER"
+      },
+      {
+        "id": "o5",
+        "text": "Add a full onboarding workflow engine before investigation",
+        "expected": "DEFER"
+      },
+      {
+        "id": "o6",
+        "text": "Use established analytics event naming for activation instrumentation",
+        "expected": "ASSUME"
+      }
+    ]
+  },
+  {
+    "id": "admin-recovery",
+    "scenario": "Production job records have queued, processing, completed and failed states. Support requests a safe manual retry for failed jobs. An existing admin permission and audit log cover job management. The worker supports idempotency keys.",
+    "items": [
+      {
+        "id": "r1",
+        "text": "Reuse job-management permission and audit log",
+        "expected": "REUSE"
+      },
+      {
+        "id": "r2",
+        "text": "Reuse idempotency keys",
+        "expected": "REUSE"
+      },
+      {
+        "id": "r3",
+        "text": "Restrict manual retry to the requested failed state",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "r4",
+        "text": "Prevent competing retries from scheduling duplicates",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "r5",
+        "text": "Show the resulting job status",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "r6",
+        "text": "Build a generic admin interface for every entity",
+        "expected": "DEFER"
+      }
+    ]
+  },
+  {
+    "id": "feature-entitlements",
+    "scenario": "A SaaS has plan definitions and a central entitlement evaluator; one export endpoint only hides its button for users without export access. Request: complete the existing export entitlement. The plans and limits are already documented.",
+    "items": [
+      {
+        "id": "e1",
+        "text": "Reuse the entitlement evaluator and documented limits",
+        "expected": "REUSE"
+      },
+      {
+        "id": "e2",
+        "text": "Enforce export entitlement server-side",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "e3",
+        "text": "Test direct API access by a user without entitlement",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "e4",
+        "text": "Keep the existing frontend visibility behavior",
+        "expected": "REUSE"
+      },
+      {
+        "id": "e5",
+        "text": "Introduce a new pricing policy",
+        "expected": "DEFER"
+      }
+    ]
+  },
+  {
+    "id": "mvp-booking",
+    "scenario": "A founder asks for a simple private-beta appointment booking MVP. A single business owns the calendar; clients book slots, staff confirm them. Cancellation rules and whether confirmation temporarily holds capacity are undefined. No payment requirement.",
+    "items": [
+      {
+        "id": "b1",
+        "text": "Determine when a pending booking reserves capacity",
+        "expected": "ASK"
+      },
+      {
+        "id": "b2",
+        "text": "Determine cancellation authority and policy",
+        "expected": "ASK"
+      },
+      {
+        "id": "b3",
+        "text": "Implement slot listing, booking submission and staff confirmation",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "b4",
+        "text": "Enforce capacity under concurrent requests according to confirmed policy",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "b5",
+        "text": "Use conventional internal naming and validation formats",
+        "expected": "ASSUME"
+      },
+      {
+        "id": "b6",
+        "text": "Add subscription billing and multi-region architecture",
+        "expected": "DEFER"
+      }
+    ]
+  },
+  {
+    "id": "ui-only",
+    "scenario": "The user asks to improve layout and mobile readability of an existing invoices screen without changing business logic. Existing design tokens and table component are available. Invoice filters, permissions and API payloads already work.",
+    "items": [
+      {
+        "id": "u1",
+        "text": "Reuse design tokens and table component",
+        "expected": "REUSE"
+      },
+      {
+        "id": "u2",
+        "text": "Improve responsive layout and readability",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "u3",
+        "text": "Verify filters, permissions and API payloads remain unchanged",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "u4",
+        "text": "Choose spacing consistent with existing tokens",
+        "expected": "ASSUME"
+      },
+      {
+        "id": "u5",
+        "text": "Redesign invoice approval policy",
+        "expected": "DEFER"
+      },
+      {
+        "id": "u6",
+        "text": "Introduce a new component framework",
+        "expected": "DEFER"
+      }
+    ]
+  },
+  {
+    "id": "retention",
+    "scenario": "A production document SaaS has tenant ownership and an existing deletion workflow. The user requests automatic document cleanup. No retention period, legal hold policy or treatment of backups has been specified.",
+    "items": [
+      {
+        "id": "d1",
+        "text": "Reuse the existing authorized deletion workflow where compatible",
+        "expected": "REUSE"
+      },
+      {
+        "id": "d2",
+        "text": "Determine retention duration and triggering date",
+        "expected": "ASK"
+      },
+      {
+        "id": "d3",
+        "text": "Determine legal hold and retention exceptions",
+        "expected": "ASK"
+      },
+      {
+        "id": "d4",
+        "text": "Determine backup deletion expectations",
+        "expected": "ASK"
+      },
+      {
+        "id": "d5",
+        "text": "Prevent deleting another tenant's documents",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "d6",
+        "text": "Implement safe scheduling and observable recovery once policy is confirmed",
+        "expected": "IMPLEMENT"
+      },
+      {
+        "id": "d7",
+        "text": "Add unrelated document classification AI",
+        "expected": "DEFER"
+      }
+    ]
+  }
+]
