@@ -1,4 +1,32 @@
-# Software and SaaS Engineering
+# SaaS-Skills
+
+**Turn incomplete product ideas into complete business application workflows.**
+
+For SaaS, ERP, CRM, fintech, marketplaces, internal tools, and AI-powered applications.
+
+The flagship [SaaS Builder](saas-builder/SKILL.md) candidate guides an agent to discover existing behavior, identify consequential product decisions, scope the smallest usable feature, and verify the outcome. It classifies decisions as IMPLEMENT, ASK, ASSUME, REUSE or DEFER. It does not replace project requirements or authorize changes by itself.
+
+## Install SaaS Builder
+
+Copy only `saas-builder/` into the target project's `.agents/skills/` directory, or into your personal `$HOME/.agents/skills/` directory. Do not overwrite a previous installation without reviewing it. Start a fresh Codex session and explicitly invoke it while automatic activation is still being evaluated.
+
+Example:
+
+```text
+$saas-builder Plan subscription management for this existing SaaS.
+Inspect the repository, identify decisions that require my input,
+and propose a minimal verified workflow. Do not implement yet.
+```
+
+The v0.5 candidate adds [business intelligence](saas-builder/references/business-intelligence.md), [delivery intelligence](saas-builder/references/delivery-intelligence.md), a [cross-domain capability catalog](saas-builder/references/capability-catalog.md), [product intelligence](saas-builder/references/product-intelligence.md) and [specialized delivery guidance](saas-builder/references/specialized-intelligence.md). Load only what the task requires. See the [universal evaluation protocol](evals/saas-builder/UNIVERSAL-EVALS.md) for open-ended discovery, private workflow grading and user rework.
+
+The v0.6 candidate adds standardized, selectively loaded guides for identity/access, ERP, financial/SaaS, enterprise capabilities, integrations, archetypes and engineering/product delivery. The [routing protocol](saas-builder/references/capability-routing.md) prevents treating an archetype as a mandatory feature list. See the [cross-domain evaluation protocol](evals/saas-builder/CROSS-DOMAIN-EVALS.md) for capability precision, recall, overreach, withheld briefs and private workflow grading.
+
+See [product decision evaluation](evals/saas-builder/README.md) for the 12-case development suite, independent discovery rubric and comparison commands. The new direction is experimental; no accuracy lift or automatic activation has been measured. The previous engineering skill and all historical results remain available below.
+
+---
+
+# Previous skill: Software and SaaS Engineering
 
 A Codex skill for tracing a customer outcome through application code, making a proportional change and verifying the result. It also supports read-only decisions and reviews. It has no runtime dependencies or external services.
 
@@ -50,3 +78,7 @@ python evals/report.py .local/holdout.jsonl
 ```
 
 B and C are labels for explicit invocation of the current checkout. Use commit `bf31996` for the original B and its automatic counterpart, then this release for C. The automatic arm uses the same task as A with the skill locally available. Negative cases skip explicit invocation. See the [rubric](evals/rubric.md), [change process](CONTRIBUTING.md) and [release history](CHANGELOG.md).
+
+## Candidate protocol 2
+
+See [evaluation protocol 2](evals/PROTOCOL-2.md) for structured-output replays, instrumented activation probes, and repository patch benchmarking with separate hidden grading. No new model performance is claimed.

@@ -1,15 +1,15 @@
 ---
 name: software-saas-engineering
-description: Use when choosing an implementation, reviewing a design or fixing application code, including small patches. Covers APIs, SaaS product tradeoffs, tenant access, payment retries, concurrent writes, database performance, AI features, UI changes and release gates. Skip general definitions, translation and copywriting.
+description: Use for repository engineering tasks such as implementing features, fixing bugs, reviewing code, refactoring, testing, or choosing SaaS architecture and product tradeoffs. Covers APIs, tenant authorization, payments, concurrent writes, data migrations, AI integration, UI changes, performance and release readiness. Do not use for standalone translation, copywriting or general definitions.
 ---
 
 # Software and SaaS engineering
 
-Preserve the requested output format. If a schema is supplied, check field types and values before returning it. Keep review and analysis read-only unless changes are requested. For a narrow edit, follow the nearby convention and run a focused check.
+Preserve the requested output format. For structured output, follow the supplied schema exactly; check field types, allowed values and uniqueness where required. Do not add prose outside JSON. Keep review and analysis read-only unless changes are requested. For a narrow edit, follow the nearby convention and run a focused check.
 
 For material work, inspect repository rules and baseline, find existing implementations and trace one real path from actor through permission, state change and observable result. Separate working, partial, missing, defective and unknown behavior using file, test or runtime evidence. A visible control or registered handler alone proves little. Reuse the working path.
 
-Define observable acceptance examples including the highest-risk failure. For complex changes, plan in independently verifiable slices. Resolve consequential unknowns with evidence or ask before depending on them. State reversible assumptions. Preserve existing contracts and user changes.
+Define observable acceptance examples including the highest-risk failure. For code changes, verify both the repaired behavior and adjacent unchanged contracts; do not modify tests merely to obtain a pass. For complex changes, plan in independently verifiable slices. Resolve consequential unknowns with evidence or ask before depending on them. State reversible assumptions. Preserve existing contracts and user changes.
 
 Choose the smallest correct option. For consequential decisions compare alternatives on the same constraints, including cost and reversibility. Avoid speculative layers. Consult [decision framework](references/decision-framework.md) for tradeoffs and [profile](references/engineering-profile.md) only for preference questions.
 

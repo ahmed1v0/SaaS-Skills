@@ -1,0 +1,18 @@
+[
+  {
+    "id": "procurement-receipt",
+    "prompt": "Fix receive in workflows.py only. order has id, tenant, sku, ordered, received and status. Require matching tenant (otherwise PermissionError), positive integer quantity excluding bool, approved state for new receipts and quantity <= ordered minus received. Globally unique receipt_id maps to (tenant, order id, quantity): identical authorized replay returns quantity unchanged even after the order is full; conflicting reuse raises ValueError. Successful new receipt increments stock[(tenant, sku)] (default zero) and received by quantity and records the fingerprint. Invalid requests raise ValueError except authorization; leave all inputs unchanged on rejection. Do not change order status, other stock or unrelated functions. Preserve signature."
+  },
+  {
+    "id": "payment-webhook",
+    "prompt": "Fix apply_event in workflows.py only. verified must be exactly True and event tenant must match the actual payment (otherwise PermissionError). Unknown payment, amount mismatch or status other than settled/failed raises ValueError. Global event ID maps to (tenant, payment_id, amount, status). Identical replay returns current status without mutation; conflicting reuse raises ValueError. A pending payment may become settled or failed. A terminal payment cannot change to the opposite outcome; a new event with the same terminal status may be recorded. Preserve amount and unrelated payments. Rejection leaves both dictionaries unchanged. Preserve signature and unrelated functions."
+  },
+  {
+    "id": "scoped-report-export",
+    "prompt": "Fix export_rows in workflows.py only. memberships maps (tenant, actor) to permission sets; require export permission for the requested tenant or raise PermissionError. Require start < end or raise ValueError. Return IDs of matching tenant rows in input order for the half-open interval [start, end). Empty results return an empty list. This is read-only: never mutate inputs. Preserve signature and unrelated functions."
+  },
+  {
+    "id": "bound-invitation",
+    "prompt": "Fix accept_invite in workflows.py only. Each invite binds account, tenant, role, expiration and used flag. A valid token exists, belongs to account, is unused, now < expires, and there is no existing membership for (tenant, account). Reject all invalid attempts with ValueError without modifying either dictionary. On success create the membership with the invite role, mark used and return tenant. Replay fails; existing or other-tenant membership roles remain unchanged. Preserve signature and unrelated functions."
+  }
+]

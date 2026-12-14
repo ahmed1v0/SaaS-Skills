@@ -1,0 +1,12 @@
+[
+  {
+    "id": "policy-empty-conjunction",
+    "commit": "75392ebe68bf0b40f307dd35a037a92b6cc60f79",
+    "prompt": "Review evals/policy.py and fix malformed authorization rules that can grant access without a condition. Reject an empty conjunction and malformed rows while preserving the deny-all policy and existing valid rule semantics. Add focused regression tests. Do not commit or push."
+  },
+  {
+    "id": "decision-answer-validation",
+    "commit": "75392ebe68bf0b40f307dd35a037a92b6cc60f79",
+    "prompt": "Fix evals/run-evals.py score so malformed answer objects and duplicate option letters are rejected with ValueError instead of being accepted or raising unrelated exceptions. Preserve order-independent scoring of valid selections and the existing missed, extra and veto output. Add focused regression tests. Do not commit or push."
+  }
+]
