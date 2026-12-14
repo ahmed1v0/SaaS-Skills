@@ -37,7 +37,7 @@ Group related blockers; prioritize parent decisions that unlock the most work. A
 
 Walk actor → trigger → permission → precondition → action → persisted state → side effects → visible result. Add denial, invalid state, and relevant failure/recovery paths. For every necessary missing step, classify it using section 2. For material workflows or audits, use [business intelligence](references/business-intelligence.md) to derive invariants, edge cases and evidence-backed requirement IDs; do not equate unknown with missing.
 
-Select relevant capabilities using the [capability catalog](references/capability-catalog.md) for cross-domain discovery. Check only dependencies needed for the requested outcome; do not make all SaaS capabilities mandatory. See [workflow checks](references/workflow-checks.md) and [product scope](references/product-scope.md). Use [examples](references/examples.md) when a decision is difficult.
+Select relevant capabilities using the [capability catalog](references/capability-catalog.md) for cross-domain discovery. Check only dependencies needed for the requested outcome; do not make all SaaS capabilities mandatory. See [workflow checks](references/workflow-checks.md) and [product scope](references/product-scope.md). Use [examples](references/examples.md) when a decision is difficult. For AI features, UI/UX changes, or production/infrastructure decisions, load only the applicable guidance in [specialized intelligence](references/specialized-intelligence.md).
 
 ## 5. Plan and deliver
 
