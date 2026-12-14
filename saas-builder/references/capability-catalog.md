@@ -39,3 +39,8 @@ Archetypes can combine. Do not use them as preset architectures or assume a feat
 ## Dependency discovery
 
 Start with the requested outcome. Follow dependencies only until the invariant can be enforced with existing or minimal new mechanisms. Example: procurement receiving touches order authorization, allowed receipt state, stock movement and possibly reconciliation; an accounting module is not mandatory unless the requested behavior or existing contract requires it. Use [business intelligence](business-intelligence.md) to trace the actual path.
+
+## Detailed guides
+
+Load only the selected guide and relevant sections. Apply the standard decision rules from [capability routing](capability-routing.md).
+- [Identity, authentication, authorization, organization hierarchy, tenant isolation and account lifecycle](identity-access.md)
