@@ -22,6 +22,8 @@ The v0.5 candidate adds [business intelligence](saas-builder/references/business
 
 The v0.6 candidate adds standardized, selectively loaded guides for identity/access, ERP, financial/SaaS, enterprise capabilities, integrations, archetypes and engineering/product delivery. The [routing protocol](saas-builder/references/capability-routing.md) prevents treating an archetype as a mandatory feature list. See the [cross-domain evaluation protocol](evals/saas-builder/CROSS-DOMAIN-EVALS.md) for capability precision, recall, overreach, withheld briefs and private workflow grading.
 
+The v0.7 candidate adds [workflow contracts](saas-builder/references/workflow-contracts.md) for configurable definitions, shared action eligibility, external access and durable operations, plus evidence-bound AI and layered release verification. See [workflow intelligence development evaluations](evals/saas-builder/WORKFLOW-INTELLIGENCE-EVALS.md). These are generalized production application patterns, not framework or industry requirements.
+
 See [product decision evaluation](evals/saas-builder/README.md) for the 12-case development suite, independent discovery rubric and comparison commands. The new direction is experimental; no accuracy lift or automatic activation has been measured. The previous engineering skill and all historical results remain available below.
 
 ---

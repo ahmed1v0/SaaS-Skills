@@ -1,5 +1,9 @@
 # Release history
 
+## 0.7.0 candidate · Production workflow intelligence
+
+Added selective workflow contracts for versioned definitions, contextual state, authoritative actions and downstream handoffs, external participant drafts and durable asynchronous results. Strengthened evidence-bound AI, revision-specific human review, shared UI status, and layered acceptance/release evidence. Added eight public cross-domain development briefs with separate gold concepts and static contract tests. Previous evaluation datasets and results are preserved. Live accuracy and automatic activation remain unmeasured.
+
 ## 0.6.0 candidate · Cross-domain capability packages
 
 Added nine separately committed packages: capability routing and decision register, identity/access, ERP operations, financial/SaaS operations, enterprise capabilities, integrations/automation, application archetypes, engineering/product delivery, and cross-domain evaluation. The private pack contains ten withheld-from-GitHub briefs and four synthetic workflow graders; the new capability scorer and fixture setup passed local checks. The original development suites and results are preserved. No live model improvement has been measured.
